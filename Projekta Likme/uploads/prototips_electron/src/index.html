@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8" />
+<title>Projekta Likme — Prasību Inženierijas Spēle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================== TOP BAR (vienmēr redzams pēc spēles sākuma) ================== -->
+<header id="topbar" class="topbar hidden">
+  <div class="brand-mini" data-nav="screen-start">
+    <div class="brand-mark"><span>◆</span></div>
+    <span class="brand-name">PROJEKTA LIKME</span>
+  </div>
+  <div class="hud">
+    <div class="hud-chip"><span class="hud-label">Budžets</span><span class="hud-value" id="hud-budget">$45,000</span></div>
+    <div class="hud-chip"><span class="hud-label">Apmier.</span><span class="hud-value" id="hud-satisfaction">72%</span></div>
+    <div class="hud-chip"><span class="hud-label">Kārta</span><span class="hud-value" id="hud-round">1 / 6</span></div>
+    <div class="hud-chip"><span class="hud-label">XP</span><span class="hud-value" id="hud-xp">8,840</span></div>
+  </div>
+  <nav class="topnav">
+    <button class="nav-btn" data-nav="screen-overview">Projekts</button>
+    <button class="nav-btn" data-nav="screen-leaderboard">Rezultāti</button>
+    <button class="nav-btn" data-nav="screen-stats">Statistika</button>
+    <button class="nav-btn" data-nav="screen-tutorial">Pamācība</button>
+    <button class="nav-btn" data-nav="screen-settings">⚙ Iestatījumi</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ============= 01. SĀKUMA EKRĀNS ============= -->
+  <section id="screen-start" class="screen active">
+    <div class="start-bg"></div>
+    <div class="start-card">
+      <div class="logo-circle">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h1 class="title-xl">PROJEKTA LIKME</h1>
+      <p class="subtitle">Prasību inženierijas stratēģija</p>
+      <div class="start-tag"><span class="dot"></span>M o S C o W &nbsp;Prioritizācijas spēle</div>
+
+      <div class="start-actions">
+        <button class="btn btn-primary" data-nav="screen-overview" id="btn-start-new">▶ Sākt jaunu spēli</button>
+        <button class="btn btn-ghost" data-nav="screen-overview">↻ Turpināt</button>
+      </div>
+
+      <div class="start-bottom">
+        <button class="link-btn" data-nav="screen-leaderboard">🏆 Rezultāti</button>
+        <span class="dot-sep">·</span>
+        <button class="link-btn" data-nav="screen-settings">⚙ Iestatījumi</button>
+      </div>
+
+      <div class="version-tag">v1.0 · BETA</div>
+    </div>
+  </section>
+
+  <!-- ============= 02. PROJEKTA PĀRSKATS ============= -->
+  <section id="screen-overview" class="screen">
+    <div class="screen-pad">
+      <div class="page-head">
+        <div>
+          <div class="kicker">02 · KLIENTA PROJEKTS</div>
+          <h2 class="page-title">FinTech SIA — Mobilā Banka</h2>
+          <p class="page-sub">Klientam ir 6 galvenās prasības. Tavs uzdevums: prioritizēt tās ar MoSCoW un sadalīt budžetu, lai apmierinātu klientu un nepārsniegtu līdzekļus.</p>
+        </div>
+        <div class="client-card">
+          <div class="client-avatar">FS</div>
+          <div>
+            <div class="client-name">FinTech SIA</div>
+            <div class="client-sub">Klients · banku nozare</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-tile">
+          <div class="stat-label">Sākuma budžets</div>
+          <div class="stat-value">$45,000</div>
+          <div class="stat-hint">Pieejams visam projektam</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Prasības</div>
+          <div class="stat-value">6</div>
+          <div class="stat-hint">Jāizskata pēc kārtas</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Termiņš</div>
+          <div class="stat-value">8 nedēļas</div>
+          <div class="stat-hint">Klienta sliktums</div>
+        </div>
+      </div>
+
+      <div class="card big">
+        <h3 class="card-title">Klienta vēlmes (briefingš)</h3>
+        <ul class="bullet-list">
+          <li>Drošība un divfaktoru autentifikācija ir <b>kritiskas</b> prioritātes.</li>
+          <li>Mobilā lietotne ir galvenā sasaiste ar klientiem — bez tās produkts neizdosies.</li>
+          <li>Vēlams atbalsts vairākām valodām (LV/EN/RU), bet ne pirmajā laidienā.</li>
+          <li>Budžeta pārtēriņš tiks sodīts ar samazinātu apmierinātību.</li>
+        </ul>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-nav="screen-requirement">▶ Sākt 1. kārtu</button>
+          <button class="btn btn-ghost" data-nav="screen-tutorial">? Pamācība</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 03 + 04 + 05. PRASĪBAS KARTE / MoSCoW / BUDŽETS (kombinēts ekrāns) ============= -->
+  <section id="screen-requirement" class="screen">
+    <div class="screen-pad">
+      <div class="req-head">
+        <div class="kicker">03 · PRASĪBAS KARTE · KĀRTA <span id="round-num">1</span> / 6</div>
+        <div class="req-tag warn"><span id="req-risk">Augsts risks</span></div>
+      </div>
+
+      <div class="req-grid">
+        <!-- Kreisā: prasības karte -->
+        <div class="card req-card">
+          <div class="req-id" id="req-id">PRASĪBA 1</div>
+          <h3 class="req-title" id="req-title">Drošība · Divfaktoru autentifikācija</h3>
+          <p class="req-desc" id="req-desc">Sistēmai jānodrošina lietotāja autentifikācija ar divfaktoru verifikāciju (2FA), izmantojot SMS vai autentifikatora lietotni.</p>
+
+          <div class="req-meta">
+            <div class="meta-row"><span class="meta-key">Klienta vēlme</span><span class="meta-val high">Kritiska</span></div>
+            <div class="meta-row"><span class="meta-key">Sarežģītība</span><span class="meta-val">Vidēja</span></div>
+            <div class="meta-row"><span class="meta-key">Aptuvenās izmaksas</span><span class="meta-val" id="req-cost">$8,000 – $12,000</span></div>
+          </div>
+        </div>
+
+        <!-- Labā: lēmumu panelis -->
+        <div class="card decision-card">
+          <h3 class="card-title">04 · Piešķir MoSCoW kategoriju</h3>
+          <div class="moscow-grid">
+            <button class="moscow m" data-moscow="M">
+              <span class="moscow-letter">M</span><span class="moscow-name">Must have</span>
+              <span class="moscow-hint">Bez šī projekts neizdosies</span>
+            </button>
+            <button class="moscow s" data-moscow="S">
+              <span class="moscow-letter">S</span><span class="moscow-name">Should have</span>
+              <span class="moscow-hint">Svarīgi, bet ne tūlītēji</span>
+            </button>
+            <button class="moscow c" data-moscow="C">
+              <span class="moscow-letter">C</span><span class="moscow-name">Could have</span>
+              <span class="moscow-hint">Vēlami, ja paliek laiks/budžets</span>
+            </button>
+            <button class="moscow w" data-moscow="W">
+              <span class="moscow-letter">W</span><span class="moscow-name">Won't have</span>
+              <span class="moscow-hint">Šajā laidienā neiekļauj</span>
+            </button>
+          </div>
+
+          <h3 class="card-title spaced">05 · Sadali budžetu</h3>
+          <div class="budget-row">
+            <div class="budget-info">
+              <span class="budget-cur" id="budget-allocated">$11,000</span>
+              <span class="budget-max">/ $45,000</span>
+            </div>
+            <input type="range" id="budget-slider" min="0" max="20000" step="500" value="11000" />
+          </div>
+          <div class="budget-bar">
+            <div class="budget-bar-fill" id="budget-bar-fill" style="width:24%"></div>
+          </div>
+          <div class="budget-warning" id="budget-warning"></div>
+
+          <div class="cta-row">
+            <button class="btn btn-ghost" data-nav="screen-overview">← Atpakaļ</button>
+            <button class="btn btn-primary" id="btn-confirm">Apstiprināt kārtu →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 06. KĀRTAS REZULTĀTS ============= -->
+  <section id="screen-result" class="screen">
+    <div class="screen-pad center-narrow">
+      <div class="result-head">
+        <div class="kicker">06 · KĀRTAS REZULTĀTS · KĀRTA <span id="result-round">1</span> / 6</div>
+        <h2 class="page-title">Kārtas rezultāts</h2>
+      </div>
+
+      <div class="result-card big">
+        <div class="ring-block">
+          <div class="ring" id="ring">
+            <div class="ring-value"><span id="ring-pct">76%</span></div>
+          </div>
+          <div class="ring-caption">Klienta apmierinātība<br><span class="muted" id="ring-delta">+4% no iepriekšējās kārtas</span></div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-tile">
+            <div class="rt-label">Must-have izpilde</div>
+            <div class="rt-value" id="rt-must">4 / 5</div>
+            <div class="rt-hint">1 prasība palika neizpildīta</div>
+          </div>
+          <div class="result-tile">
+            <div class="rt-label">Budžeta stāvoklis</div>
+            <div class="rt-value good" id="rt-budget">$34,000</div>
+            <div class="rt-hint">Atlikuši līdzekļi</div>
+          </div>
+          <div class="result-tile">
+            <div class="rt-label">Klienta atsauksme</div>
+            <div class="rt-quote" id="rt-quote">"Lielisks darbs ar drošību. Turpiniet šo virzienu!"</div>
+          </div>
+        </div>
+
+        <div class="cta-row centered">
+          <button class="btn btn-ghost" data-nav="screen-requirement" id="btn-next-req">↻ Nākamā prasība</button>
+          <button class="btn btn-primary" data-nav="screen-finish">Pabeigt projektu →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 07. PROJEKTA BEIGAS ============= -->
+  <section id="screen-finish" class="screen">
+    <div class="screen-pad center-narrow">
+      <div class="finish-card">
+        <div class="trophy">🏆</div>
+        <h2 class="page-title">PROJEKTS PABEIGTS!</h2>
+        <p class="page-sub">Klients ir apmierināts ar jūsu prasību pārvaldību.</p>
+        <div class="stars">★★★★☆</div>
+
+        <div class="finish-grid">
+          <div class="finish-tile"><div class="ft-num">35</div><div class="ft-label">Pabeigtas prasības<br><span class="muted">No 40 kopā</span></div></div>
+          <div class="finish-tile"><div class="ft-num">88%</div><div class="ft-label">Klienta apmierinātība<br><span class="muted">Tavs rezultāts</span></div></div>
+          <div class="finish-tile"><div class="ft-num">$2,400</div><div class="ft-label">Atlikušais budžets<br><span class="muted">Efektīva izvēle</span></div></div>
+        </div>
+
+        <div class="total-xp">Kopējais rezultāts: <b>8,840 XP</b> &nbsp;·&nbsp; <span class="rank-A">A+</span></div>
+
+        <div class="cta-row centered">
+          <button class="btn btn-primary" data-nav="screen-overview">▶ Nākamais klients</button>
+          <button class="btn btn-ghost" data-nav="screen-start">↻ Restartēt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= IESTATĪJUMI ============= -->
+  <section id="screen-settings" class="screen">
+    <div class="screen-pad">
+      <div class="page-head">
+        <div>
+          <div class="kicker">IESTATĪJUMI</div>
+          <h2 class="page-title">Iestatījumi</h2>
+          <p class="page-sub">Pielāgo spēles skaņu, valodu, vadību un grūtības līmeni. Izmaiņas tiek saglabātas automātiski.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-save-settings">Saglabāt izmaiņas</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">🔊 Audio</h3>
+          <div class="setting-row">
+            <div><div class="lbl">Galvenais skaļums</div><div class="hint">Visu skaņu kopējais līmenis</div></div>
+            <input type="range" min="0" max="100" value="75" />
+          </div>
+          <div class="setting-row">
+            <div><div class="lbl">Fona mūzika</div><div class="hint">Pamata mūzikas skaļums</div></div>
+            <input type="range" min="0" max="100" value="60" />
+          </div>
+          <div class="setting-row">
+            <div><div class="lbl">Klusuma režīms</div><div class="hint">Izslēdz visas skaņas</div></div>
+            <button class="toggle" data-toggle></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🌐 Valoda un reģions</h3>
+          <div class="setting-row">
+            <div><div class="lbl">Spēles valoda</div><div class="hint">Saskarnes teksta valoda</div></div>
+            <select id="lang-select" class="select">
+              <option value="lv" selected>Latviešu (LV)</option>
+              <option value="en">English (EN)</option>
+              <option value="ru">Русский (RU)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div><div class="lbl">Skaitļu formāts</div><div class="hint">Lietots budžeta attēlošanai</div></div>
+            <div class="chips">
+              <button class="chip sel">1 234,56</button>
+              <button class="chip">1,234.56</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🎮 Grūtības līmenis</h3>
+          <div class="diff-grid">
+            <button class="diff" data-diff="easy">
+              <div class="diff-ico">🟢</div>
+              <div class="diff-name">Iesācējs</div>
+              <div class="diff-hint">Lielāks budžets, mazāk prasību</div>
+            </button>
+            <button class="diff sel" data-diff="medium">
+              <div class="diff-ico">🟡</div>
+              <div class="diff-name">Vidējs</div>
+              <div class="diff-hint">Sabalansēts izaicinājums</div>
+            </button>
+            <button class="diff" data-diff="hard">
+              <div class="diff-ico">🔴</div>
+              <div class="diff-name">Eksperts</div>
+              <div class="diff-hint">Stingrāks budžets, slēptie soda punkti</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🎨 Izskats</h3>
+          <div class="setting-row">
+            <div><div class="lbl">Krāsu tēma</div><div class="hint">Tumša tēma ieteicama garām sesijām</div></div>
+            <div class="chips">
+              <button class="chip sel">Tumša</button>
+              <button class="chip">Gaiša</button>
+              <button class="chip">Auto</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><div class="lbl">Kontrasts</div><div class="hint">Palielina lasāmību</div></div>
+            <div class="chips">
+              <button class="chip">Standarta</button>
+              <button class="chip sel">Augsts</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><div class="lbl">Animācijas</div><div class="hint">Karšu pārejas un efekti</div></div>
+            <button class="toggle on" data-toggle></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-toast" class="toast hidden">✓ Izmaiņas saglabātas</div>
+    </div>
+  </section>
+
+  <!-- ============= REZULTĀTU TABULA ============= -->
+  <section id="screen-leaderboard" class="screen">
+    <div class="screen-pad">
+      <div class="page-head">
+        <div>
+          <div class="kicker">REZULTĀTU TABULA</div>
+          <h2 class="page-title">Labākie spēlētāji</h2>
+          <p class="page-sub">Kopējais XP, pabeigto projektu skaits un vidējā klienta apmierinātība.</p>
+        </div>
+        <div class="chips">
+          <button class="chip sel">Globāli</button>
+          <button class="chip">Draugi</button>
+          <button class="chip">Šonedēļ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="lb-table">
+          <thead>
+            <tr><th>#</th><th>Spēlētājs</th><th>Līmenis</th><th>Projekti</th><th>Apmierin.</th><th>XP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank gold">1</td><td><b>Anna_PM</b></td><td>12</td><td>48</td><td>94%</td><td>32,180</td></tr>
+            <tr><td class="rank silver">2</td><td><b>RequirementsKing</b></td><td>11</td><td>44</td><td>91%</td><td>28,940</td></tr>
+            <tr><td class="rank bronze">3</td><td><b>MoSCoW_Master</b></td><td>10</td><td>41</td><td>89%</td><td>25,610</td></tr>
+            <tr><td>4</td><td>BudgetNinja</td><td>9</td><td>38</td><td>87%</td><td>22,400</td></tr>
+            <tr class="me"><td>5</td><td><b>Tu (Spēlētājs 01)</b></td><td>4</td><td>12</td><td>76%</td><td>8,840</td></tr>
+            <tr><td>6</td><td>AgileGuru</td><td>4</td><td>11</td><td>74%</td><td>8,210</td></tr>
+            <tr><td>7</td><td>StakeholderHero</td><td>3</td><td>9</td><td>71%</td><td>6,420</td></tr>
+            <tr><td>8</td><td>JuniorPM</td><td>2</td><td>5</td><td>62%</td><td>3,180</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= STATISTIKA ============= -->
+  <section id="screen-stats" class="screen">
+    <div class="screen-pad">
+      <div class="page-head">
+        <div>
+          <div class="kicker">STATISTIKA</div>
+          <h2 class="page-title">Tavi sasniegumi</h2>
+          <p class="page-sub">Personīgie dati par paveikto, prasību sadalījumu un izaugsmes tendencēm.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-tile big-tile"><div class="stat-label">Pabeigti projekti</div><div class="stat-value">12</div><div class="stat-hint">+2 šonedēļ</div></div>
+        <div class="stat-tile big-tile"><div class="stat-label">Vidējā apmier.</div><div class="stat-value">76%</div><div class="stat-hint">Pieaug stabili</div></div>
+        <div class="stat-tile big-tile"><div class="stat-label">XP</div><div class="stat-value">8,840</div><div class="stat-hint">Līmenis 04</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">MoSCoW sadalījums (visās kārtās)</h3>
+          <div class="bar-row"><span class="bar-label">Must</span><div class="bar"><div class="bar-fill m" style="width:42%"></div></div><span class="bar-pct">42%</span></div>
+          <div class="bar-row"><span class="bar-label">Should</span><div class="bar"><div class="bar-fill s" style="width:28%"></div></div><span class="bar-pct">28%</span></div>
+          <div class="bar-row"><span class="bar-label">Could</span><div class="bar"><div class="bar-fill c" style="width:18%"></div></div><span class="bar-pct">18%</span></div>
+          <div class="bar-row"><span class="bar-label">Won't</span><div class="bar"><div class="bar-fill w" style="width:12%"></div></div><span class="bar-pct">12%</span></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Pēdējās 6 kārtas — apmierinātība</h3>
+          <svg viewBox="0 0 400 180" class="trend">
+            <polyline fill="none" stroke="#94D2BD" stroke-width="3"
+              points="20,140 90,120 160,90 230,100 300,70 370,50"/>
+            <g fill="#94D2BD">
+              <circle cx="20" cy="140" r="4"/><circle cx="90" cy="120" r="4"/>
+              <circle cx="160" cy="90" r="4"/><circle cx="230" cy="100" r="4"/>
+              <circle cx="300" cy="70" r="4"/><circle cx="370" cy="50" r="4"/>
+            </g>
+          </svg>
+          <div class="trend-axis"><span>K1</span><span>K2</span><span>K3</span><span>K4</span><span>K5</span><span>K6</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= PAMĀCĪBA ============= -->
+  <section id="screen-tutorial" class="screen">
+    <div class="screen-pad">
+      <div class="page-head">
+        <div>
+          <div class="kicker">PAMĀCĪBA</div>
+          <h2 class="page-title">Kā spēlēt</h2>
+          <p class="page-sub">Īsa interaktīva pamācība jaunajiem spēlētājiem.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <ol class="tutorial-list">
+          <li><b>Izlasi prasību.</b> Katrai prasībai ir apraksts, risks un aptuvenās izmaksas.</li>
+          <li><b>Piešķir MoSCoW kategoriju:</b> Must / Should / Could / Won't have.</li>
+          <li><b>Sadali budžetu.</b> Bīdi slīdni — pārtēriņš samazinās klienta apmierinātību.</li>
+          <li><b>Apstiprini kārtu</b> un saņem klienta atsauksmi reāllaikā.</li>
+          <li><b>Pabeidz visas 6 prasības</b>, lai pabeigtu projektu un saņemtu XP.</li>
+        </ol>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-nav="screen-overview">▶ Sākt spēlēt</button>
+          <button class="btn btn-ghost" data-nav="screen-start">← Atpakaļ uz sākumu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating help (vienmēr pieejama) -->
+<button id="help-fab" class="help-fab hidden" data-nav="screen-tutorial" title="Pamācība">?</button>
+
+<script src="app.js"></script>
+</body>
+</html>
