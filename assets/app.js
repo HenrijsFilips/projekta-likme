@@ -68,6 +68,14 @@ function applyTheme() {
 }
 
 /* ---------- Navigation ---------- */
+function closeMobileMenu() {
+  const overlay = $("#mob-nav-overlay");
+  const btn = $("#mob-menu-btn");
+  if (overlay) { overlay.classList.add("hidden"); overlay.setAttribute("aria-hidden", "true"); }
+  if (btn) { btn.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  document.body.style.overflow = "";
+}
+
 function showScreen(id) {
   $$(".screen").forEach(s => s.classList.remove("active"));
   const screen = $("#" + id);
@@ -80,12 +88,41 @@ function showScreen(id) {
     topbar.classList.remove("hidden");
     fab.classList.remove("hidden");
   }
-  $$(".nav-btn").forEach(b => b.classList.remove("active"));
+  $$(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
   $$(`[data-nav="${id}"]`).forEach(b => {
-    if (b.classList.contains("nav-btn")) b.classList.add("active");
+    if (b.classList.contains("nav-btn") || b.classList.contains("mob-nav-btn")) b.classList.add("active");
   });
+  closeMobileMenu();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+/* Mobile menu open/close */
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = $("#mob-menu-btn");
+  const overlay = $("#mob-nav-overlay");
+  const closeBtn = $("#mob-nav-close");
+
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => {
+      const isOpen = !overlay.classList.contains("hidden");
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        overlay.classList.remove("hidden");
+        overlay.setAttribute("aria-hidden", "false");
+        menuBtn.classList.add("open");
+        menuBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener("click", closeMobileMenu);
+  if (overlay) {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeMobileMenu();
+    });
+  }
+});
 
 document.addEventListener("click", (e) => {
   const target = e.target.closest("[data-nav]");
@@ -253,6 +290,15 @@ function updateHUD() {
   setHud("#hud-satisfaction", state.satisfaction + "%");
   setHud("#hud-round", state.currentRound + " / " + state.totalRounds);
   setHud("#hud-xp", fmtNum(state.xp));
+  // Mirror values in mobile drawer
+  const mobBudget = $("#mob-hud-budget");
+  const mobSat = $("#mob-hud-satisfaction");
+  const mobRound = $("#mob-hud-round");
+  const mobXp = $("#mob-hud-xp");
+  if (mobBudget) mobBudget.textContent = fmtMoney(state.budget - state.spent);
+  if (mobSat) mobSat.textContent = state.satisfaction + "%";
+  if (mobRound) mobRound.textContent = state.currentRound + " / " + state.totalRounds;
+  if (mobXp) mobXp.textContent = fmtNum(state.xp);
 }
 
 /* ---------- Confirm round ---------- */
