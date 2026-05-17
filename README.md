@@ -43,7 +43,7 @@ After all six rounds the game shows a final score, a star ranking (D–S), and a
 |---|---|
 | Markup | HTML5 |
 | Styling | CSS3 (custom properties, `conic-gradient`, animations) |
-| Logic | Vanilla JavaScript (ES2020+) |
+| Logic | Vanilla JavaScript |
 | Fonts | Google Fonts — Space Grotesk, Inter, Fraunces, JetBrains Mono |
 | Hosting | GitHub Pages |
 
@@ -120,6 +120,6 @@ The game supports **Latvian** (`lv`, default) and **English** (`en`). Switch lan
 
 ---
 
-## Licence
+## License
 
-This is a student project. No licence has been explicitly applied.
+This is a student project. No license has been explicitly applied.
