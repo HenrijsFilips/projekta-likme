@@ -193,7 +193,8 @@ window.I18N = {
     tw_anim_subtle: "Mērena",
     tw_anim_full: "Pilna",
     tw_lang: "Valoda",
-    tw_density: "Blīvums"
+    tw_density: "Blīvums",
+    tw_close: "Aizvērt"
   },
 
   en: {
@@ -378,7 +379,8 @@ window.I18N = {
     tw_anim_subtle: "Subtle",
     tw_anim_full: "Full",
     tw_lang: "Language",
-    tw_density: "Density"
+    tw_density: "Density",
+    tw_close: "Close"
   }
 };
 

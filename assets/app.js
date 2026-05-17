@@ -80,13 +80,15 @@ function showScreen(id) {
   $$(".screen").forEach(s => s.classList.remove("active"));
   const screen = $("#" + id);
   if (screen) screen.classList.add("active");
-  const topbar = $("#topbar"), fab = $("#help-fab");
+  const topbar = $("#topbar"), fab = $("#help-fab"), tweaksHandle = $("#tweaks-handle");
   if (id === "screen-start") {
     topbar.classList.add("hidden");
     fab.classList.add("hidden");
+    if (tweaksHandle) tweaksHandle.classList.add("hidden");
   } else {
     topbar.classList.remove("hidden");
     fab.classList.remove("hidden");
+    if (tweaksHandle) tweaksHandle.classList.remove("hidden");
   }
   $$(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
   $$(`[data-nav="${id}"]`).forEach(b => {
@@ -463,6 +465,44 @@ $$(".diff").forEach(d => {
     state.difficulty = d.dataset.diff;
   });
 });
+
+/* ---------- Tweaks panel ---------- */
+const tweaksPanel = $("#tweaks-panel");
+const tweaksHandle = $("#tweaks-handle");
+const tweaksClose = $("#tweaks-close");
+
+if (tweaksHandle) {
+  tweaksHandle.addEventListener("click", () => {
+    tweaksPanel.classList.remove("hidden");
+    tweaksHandle.classList.add("hidden");
+  });
+}
+if (tweaksClose) {
+  tweaksClose.addEventListener("click", () => {
+    tweaksPanel.classList.add("hidden");
+    tweaksHandle.classList.remove("hidden");
+  });
+}
+
+if (tweaksPanel) {
+  tweaksPanel.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-tweak]");
+    if (!btn) return;
+    const tweak = btn.dataset.tweak;
+    const value = btn.dataset.value;
+    if (tweak === "theme") {
+      state.theme = value;
+    } else if (tweak === "anim") {
+      state.anim = value;
+    } else if (tweak === "lang") {
+      state.lang = value;
+      applyI18n();
+      const langSelect = $("#lang-select");
+      if (langSelect) langSelect.value = value;
+    }
+    applyTheme();
+  });
+}
 /* button ripple pulse on all .btn clicks */
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest(".btn");
