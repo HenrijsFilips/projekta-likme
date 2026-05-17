@@ -30,7 +30,33 @@
     <button class="nav-btn" data-nav="screen-tutorial" data-i18n="nav_tutorial">Pamācība</button>
     <button class="nav-btn" data-nav="screen-settings" data-i18n="nav_settings">Iestatījumi</button>
   </nav>
+  <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Atvērt izvēlni" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </header>
+
+<!-- Mobile navigation drawer -->
+<div class="mob-nav-overlay hidden" id="mob-nav-overlay" aria-hidden="true">
+  <div class="mob-nav-drawer" role="dialog" aria-label="Navigācija">
+    <div class="mob-nav-head">
+      <span class="mob-nav-title" data-i18n="brand">PROJEKTA LIKME</span>
+      <button class="mob-nav-close" id="mob-nav-close" aria-label="Aizvērt izvēlni">✕</button>
+    </div>
+    <nav class="mob-nav">
+      <button class="mob-nav-btn" data-nav="screen-overview" data-i18n="nav_project">Projekts</button>
+      <button class="mob-nav-btn" data-nav="screen-leaderboard" data-i18n="nav_results">Rezultāti</button>
+      <button class="mob-nav-btn" data-nav="screen-stats" data-i18n="nav_stats">Statistika</button>
+      <button class="mob-nav-btn" data-nav="screen-tutorial" data-i18n="nav_tutorial">Pamācība</button>
+      <button class="mob-nav-btn" data-nav="screen-settings" data-i18n="nav_settings">Iestatījumi</button>
+    </nav>
+    <div class="mob-hud">
+      <div class="mob-hud-chip"><span class="hud-label" data-i18n="hud_budget">Budžets</span><span class="hud-value" id="mob-hud-budget">$45,000</span></div>
+      <div class="mob-hud-chip"><span class="hud-label" data-i18n="hud_satisfaction">Apmier.</span><span class="hud-value" id="mob-hud-satisfaction">72%</span></div>
+      <div class="mob-hud-chip"><span class="hud-label" data-i18n="hud_round">Kārta</span><span class="hud-value" id="mob-hud-round">1 / 6</span></div>
+      <div class="mob-hud-chip"><span class="hud-label" data-i18n="hud_xp">XP</span><span class="hud-value" id="mob-hud-xp">8,840</span></div>
+    </div>
+  </div>
+</div>
 
 <main id="app">
 
@@ -399,6 +425,7 @@
       </div>
 
       <div class="card" style="padding:8px;">
+        <div class="lb-table-wrap">
         <table class="lb-table">
           <thead>
             <tr>
@@ -421,6 +448,7 @@
             <tr><td class="num">8</td><td>Praktikants_Uldis</td><td class="num">2</td><td class="num">5</td><td class="num">62%</td><td class="num">3,180</td></tr>
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   </section>
