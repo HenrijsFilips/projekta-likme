@@ -380,28 +380,6 @@
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="card-title" data-i18n="set_look">Izskats</h3>
-          <div class="setting-row">
-            <div><div class="lbl" data-i18n="set_theme">Krāsu tēma</div><div class="hint" data-i18n="set_theme_hint">Pieejama caur Tweaks paneli</div></div>
-            <div class="chips">
-              <button class="chip sel">HUD</button>
-              <button class="chip">Editorial</button>
-              <button class="chip">Mono</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div><div class="lbl" data-i18n="set_contrast">Kontrasts</div><div class="hint" data-i18n="set_contrast_hint">Palielina lasāmību</div></div>
-            <div class="chips">
-              <button class="chip">Standarta</button>
-              <button class="chip sel">Augsts</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div><div class="lbl" data-i18n="set_anim">Animācijas</div><div class="hint" data-i18n="set_anim_hint">Karšu pārejas un efekti</div></div>
-            <button class="toggle on" data-toggle></button>
-          </div>
-        </div>
       </div>
 
       <div id="settings-toast" class="toast hidden">✓ Izmaiņas saglabātas</div>
@@ -532,6 +510,38 @@
   </section>
 
 </main>
+
+<!-- ===== Tweaks panel ===== -->
+<div id="tweaks-panel" class="tweaks hidden">
+  <div class="tweaks-head">
+    <span class="tweaks-title" data-i18n="tw_title">Tweaks</span>
+    <button class="tweaks-close" id="tweaks-close" data-i18n-attr="aria-label:tw_close" aria-label="Aizvērt">✕</button>
+  </div>
+  <div class="tweaks-row">
+    <div class="tweaks-label" data-i18n="tw_aesthetic">Estētika</div>
+    <div class="tweaks-seg">
+      <button data-tweak="theme" data-value="hud" data-i18n="tw_aesthetic_dark">HUD</button>
+      <button data-tweak="theme" data-value="editorial" data-i18n="tw_aesthetic_editorial">Editorial</button>
+      <button data-tweak="theme" data-value="mono" data-i18n="tw_aesthetic_mono">Mono</button>
+    </div>
+  </div>
+  <div class="tweaks-row">
+    <div class="tweaks-label" data-i18n="tw_anim">Animācijas</div>
+    <div class="tweaks-seg">
+      <button data-tweak="anim" data-value="off" data-i18n="tw_anim_off">Izsl.</button>
+      <button data-tweak="anim" data-value="subtle" data-i18n="tw_anim_subtle">Mērena</button>
+      <button data-tweak="anim" data-value="full" data-i18n="tw_anim_full">Pilna</button>
+    </div>
+  </div>
+  <div class="tweaks-row">
+    <div class="tweaks-label" data-i18n="tw_lang">Valoda</div>
+    <div class="tweaks-seg">
+      <button data-tweak="lang" data-value="lv">LV</button>
+      <button data-tweak="lang" data-value="en">EN</button>
+    </div>
+  </div>
+</div>
+<button id="tweaks-handle" class="tweaks-handle hidden" data-i18n="tw_title">Tweaks</button>
 
 <!-- ===== Floating help ===== -->
 <button id="help-fab" class="help-fab hidden" data-nav="screen-tutorial" title="Pamācība">?</button>
