@@ -77,25 +77,37 @@ function closeMobileMenu() {
 }
 
 function showScreen(id) {
-  $$(".screen").forEach(s => s.classList.remove("active"));
-  const screen = $("#" + id);
-  if (screen) screen.classList.add("active");
-  const topbar = $("#topbar"), fab = $("#help-fab"), tweaksHandle = $("#tweaks-handle");
-  if (id === "screen-start") {
-    topbar.classList.add("hidden");
-    fab.classList.add("hidden");
-    if (tweaksHandle) tweaksHandle.classList.add("hidden");
+  const current = $(".screen.active");
+  const next = $("#" + id);
+  if (!next || (current && current.id === id)) return;
+
+  const _apply = () => {
+    $$(".screen").forEach(s => s.classList.remove("active", "exiting"));
+    next.classList.add("active");
+    const topbar = $("#topbar"), fab = $("#help-fab"), tweaksHandle = $("#tweaks-handle");
+    if (id === "screen-start") {
+      topbar.classList.add("hidden");
+      fab.classList.add("hidden");
+      if (tweaksHandle) tweaksHandle.classList.add("hidden");
+    } else {
+      topbar.classList.remove("hidden");
+      fab.classList.remove("hidden");
+      if (tweaksHandle) tweaksHandle.classList.remove("hidden");
+    }
+    $$(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
+    $$(`[data-nav="${id}"]`).forEach(b => {
+      if (b.classList.contains("nav-btn") || b.classList.contains("mob-nav-btn")) b.classList.add("active");
+    });
+    closeMobileMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  if (current && state.anim !== "off") {
+    current.classList.add("exiting");
+    setTimeout(_apply, 210);
   } else {
-    topbar.classList.remove("hidden");
-    fab.classList.remove("hidden");
-    if (tweaksHandle) tweaksHandle.classList.remove("hidden");
+    _apply();
   }
-  $$(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
-  $$(`[data-nav="${id}"]`).forEach(b => {
-    if (b.classList.contains("nav-btn") || b.classList.contains("mob-nav-btn")) b.classList.add("active");
-  });
-  closeMobileMenu();
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* Mobile menu open/close */
@@ -167,6 +179,8 @@ function loadRequirement(idx, keepSelection = false) {
     state.budgetAllocated = parseInt(slider.value, 10);
     state.selectedMoSCoW = null;
     $$(".moscow").forEach(m => m.classList.remove("selected"));
+    const decisionCard = $(".decision-card");
+    if (decisionCard) decisionCard.classList.remove("has-selection");
   }
   // Update suggest hint
   $("#budget-suggest").textContent = (state.lang === "en" ? "Suggest: " : "Ieteikums: ") + fmtMoney(req.suggestedBudget);
@@ -201,6 +215,8 @@ $$(".moscow").forEach(btn => {
     btn.classList.add("selected");
     state.selectedMoSCoW = btn.dataset.moscow;
     spawnRipple(btn, ev);
+    const decisionCard = btn.closest(".decision-card");
+    if (decisionCard) decisionCard.classList.add("has-selection");
     if (state.anim !== "off") {
       btn.style.animation = "none"; void btn.offsetWidth;
       btn.style.animation = "";
@@ -274,9 +290,9 @@ function setHud(id, newText) {
   const el = $(id);
   if (!el) return;
   if (HUD_LAST[id] !== undefined && HUD_LAST[id] !== newText && state.anim !== "off") {
-    el.classList.remove("flash");
+    el.classList.remove("flash", "pop");
     void el.offsetWidth;
-    el.classList.add("flash");
+    el.classList.add("flash", "pop");
     const chip = el.closest(".hud-chip");
     if (chip) {
       chip.classList.remove("flash");
@@ -368,19 +384,22 @@ function showInlineWarning(msg) {
 function animateRing(from, to) {
   const ring = $("#ring");
   const val = $("#ring-pct");
-  const dur = state.anim === "off" ? 0 : (state.anim === "subtle" ? 500 : 1100);
+  const dur = state.anim === "off" ? 0 : (state.anim === "subtle" ? 600 : 1300);
   const start = performance.now();
   ring.classList.remove("celebrate");
   function step(now) {
     const t = Math.min(1, (now - start) / Math.max(1, dur));
-    const eased = 1 - Math.pow(1 - t, 3);
-    const cur = Math.round(from + (to - from) * eased);
+    // spring easing: cubic ease-out then slight overshoot feel
+    const eased = t < 0.75
+      ? 1 - Math.pow(1 - t / 0.75, 3)
+      : 1 + Math.sin((t - 0.75) / 0.25 * Math.PI) * 0.018;
+    const cur = Math.round(from + (to - from) * Math.min(1, eased));
     val.textContent = cur + "%";
     ring.style.background = `conic-gradient(var(--primary) 0% ${cur}%, oklch(from var(--text) l c h / 0.10) ${cur}% 100%)`;
     if (t < 1) requestAnimationFrame(step);
     else if (state.anim !== "off") {
       ring.classList.add("celebrate");
-      if (to > from && state.anim === "full") spawnSparkles(ring, 14);
+      if (to > from && state.anim === "full") spawnSparkles(ring, 18);
     }
   }
   if (dur === 0) {
@@ -396,18 +415,27 @@ function spawnSparkles(host, n) {
   const pr = parent.getBoundingClientRect();
   const cx = (r.left - pr.left) + r.width / 2;
   const cy = (r.top  - pr.top)  + r.height / 2;
+  const colors = ["var(--primary)", "var(--gold)", "var(--secondary)", "var(--warning)", "var(--alert)"];
+  const shapes = ["", "spark-star", "spark-diamond", "", "spark-star"];
   for (let i = 0; i < n; i++) {
     const s = document.createElement("span");
-    s.className = "spark";
+    const shape = shapes[i % shapes.length];
+    s.className = "spark" + (shape ? " " + shape : "");
     s.style.left = cx + "px";
     s.style.top  = cy + "px";
-    const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
-    const dist = 80 + Math.random() * 60;
+    const color = colors[i % colors.length];
+    s.style.background = color;
+    s.style.boxShadow = `0 0 12px ${color}`;
+    const size = 5 + Math.random() * 6;
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    const ang = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+    const dist = 70 + Math.random() * 80;
     s.style.setProperty("--sx", Math.cos(ang) * dist + "px");
     s.style.setProperty("--sy", Math.sin(ang) * dist + "px");
-    s.style.animationDelay = (Math.random() * 0.15) + "s";
+    s.style.animationDelay = (Math.random() * 0.18) + "s";
     parent.appendChild(s);
-    setTimeout(() => s.remove(), 1400);
+    setTimeout(() => s.remove(), 1500);
   }
 }
 
@@ -544,18 +572,28 @@ document.addEventListener("pointermove", (e) => {
 /* ---------- Confetti on finish ---------- */
 function confetti(host) {
   if (state.anim === "off") return;
-  const colors = ["var(--primary)", "var(--secondary)", "var(--gold)", "var(--warning)"];
-  for (let i = 0; i < 60; i++) {
+  const colors = ["var(--primary)", "var(--secondary)", "var(--gold)", "var(--warning)", "var(--alert)"];
+  const shapes = ["", "confetti-circle", "confetti-star", "", "confetti-circle"];
+  for (let i = 0; i < 80; i++) {
     const p = document.createElement("span");
-    p.className = "confetti";
+    const shape = shapes[i % shapes.length];
+    p.className = "confetti" + (shape ? " " + shape : "");
     p.style.background = colors[i % colors.length];
-    p.style.left = (50 + (Math.random() - 0.5) * 30) + "%";
-    p.style.setProperty("--cx", ((Math.random() - 0.5) * 400) + "px");
-    p.style.setProperty("--cy", (300 + Math.random() * 200) + "px");
-    p.style.setProperty("--cr", (Math.random() * 720 - 360) + "deg");
-    p.style.animationDelay = (Math.random() * 0.3) + "s";
+    // spread from a wider horizontal band
+    p.style.left = (25 + (Math.random() * 50)) + "%";
+    p.style.top  = (5 + Math.random() * 20) + "%";
+    const spreadX = (Math.random() - 0.5) * 500;
+    const dropY   = 250 + Math.random() * 300;
+    p.style.setProperty("--cx", spreadX + "px");
+    p.style.setProperty("--cy", dropY + "px");
+    p.style.setProperty("--cr", (Math.random() * 900 - 450) + "deg");
+    const size = 6 + Math.random() * 10;
+    p.style.width  = size + "px";
+    p.style.height = (size * (0.5 + Math.random())) + "px";
+    p.style.animationDelay    = (Math.random() * 0.5) + "s";
+    p.style.animationDuration = (1.6 + Math.random() * 0.8) + "s";
     host.appendChild(p);
-    setTimeout(() => p.remove(), 2200);
+    setTimeout(() => p.remove(), 3000);
   }
 }
 
@@ -586,3 +624,42 @@ applyI18n();
 showScreen("screen-start");
 updateHUD();
 loadRequirement(0);
+
+/* ---------- Start screen floating particles ---------- */
+function initStartParticles() {
+  if (state.anim === "off") return;
+  const bg = $(".start-bg");
+  if (!bg) return;
+  // Remove any previously injected particles
+  bg.querySelectorAll(".start-particle").forEach(p => p.remove());
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement("span");
+    p.className = "start-particle";
+    p.style.left = (Math.random() * 100) + "%";
+    p.style.top  = (Math.random() * 100) + "%";
+    const size = 1.5 + Math.random() * 4;
+    p.style.width  = size + "px";
+    p.style.height = size + "px";
+    const opacity = 0.25 + Math.random() * 0.45;
+    p.style.setProperty("--p-op", opacity);
+    p.style.opacity = opacity;
+    p.style.animationName = "particleDrift";
+    p.style.animationDuration = (7 + Math.random() * 12) + "s";
+    p.style.animationDelay    = (-Math.random() * 14) + "s";
+    p.style.animationTimingFunction = "ease-in-out";
+    p.style.animationIterationCount = "infinite";
+    // Alternate between primary and secondary colors
+    p.style.background = i % 3 === 0 ? "var(--secondary)" : i % 5 === 0 ? "var(--gold)" : "var(--primary)";
+    if (state.anim === "full") {
+      p.style.boxShadow = `0 0 ${size * 3}px currentColor`;
+    }
+    bg.appendChild(p);
+  }
+}
+initStartParticles();
+
+/* Re-init particles when anim/theme settings change */
+window.__themeObserver = new MutationObserver(() => {
+  if ($("#screen-start").classList.contains("active")) initStartParticles();
+});
+window.__themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-anim", "data-theme"] });
