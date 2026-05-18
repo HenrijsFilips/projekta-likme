@@ -659,7 +659,6 @@ function initStartParticles() {
 initStartParticles();
 
 /* Re-init particles when anim/theme settings change */
-const _origApplyTheme = applyTheme;
 window.__themeObserver = new MutationObserver(() => {
   if ($("#screen-start").classList.contains("active")) initStartParticles();
 });

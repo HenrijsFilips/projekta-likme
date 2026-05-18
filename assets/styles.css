@@ -1715,30 +1715,29 @@ body::after {
    ============================================================ */
 
 /* ---------- Spark variants (star, diamond) ---------- */
-.spark-star {
+.spark.spark-star {
   clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-  border-radius: 0 !important;
+  border-radius: 0;
 }
-.spark-diamond {
-  width: 8px !important; height: 8px !important;
+.spark.spark-diamond {
+  width: 8px; height: 8px;
   transform-origin: center;
-  border-radius: 2px !important;
-  /* initial transform handled in keyframes */
+  border-radius: 2px;
+  animation: sparkFlyDiamond calc(1.2s * var(--anim-mult)) cubic-bezier(.2,.7,.4,1) forwards;
 }
 @keyframes sparkFlyDiamond {
   0%   { opacity: 1; transform: translate(-50%,-50%) translate(0,0) rotate(0deg) scale(1); }
   100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--sx,0),var(--sy,0)) rotate(120deg) scale(0.3); }
 }
-.spark-diamond { animation: sparkFlyDiamond calc(1.2s * var(--anim-mult)) cubic-bezier(.2,.7,.4,1) forwards !important; }
 
 /* ---------- Confetti variety ---------- */
-.confetti-circle {
-  border-radius: 50% !important;
-  width: 10px !important; height: 10px !important;
+.confetti.confetti-circle {
+  border-radius: 50%;
+  width: 10px; height: 10px;
 }
-.confetti-star {
+.confetti.confetti-star {
   clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-  width: 12px !important; height: 12px !important;
+  width: 12px; height: 12px;
 }
 
 /* ---------- Floating start-screen particles (added via JS) ---------- */
@@ -1810,17 +1809,22 @@ body::after {
 [data-anim="full"] #btn-restart-flow:hover,
 [data-anim="full"] #screen-overview .btn-primary:hover { animation: none; }
 
-/* ---------- MoSCoW selected: letter glows in theme color ---------- */
-.moscow.m.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-m)); color: var(--moscow-m); }
-.moscow.s.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-s)); color: var(--moscow-s); }
-.moscow.c.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-c)); color: var(--moscow-c); }
-.moscow.w.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-w)); color: var(--moscow-w); }
+/* match selection glow color to M-S-C-W using per-variant custom property */
+.moscow.m { --sel-color: var(--moscow-m); }
+.moscow.s { --sel-color: var(--moscow-s); }
+.moscow.c { --sel-color: var(--moscow-c); }
+.moscow.w { --sel-color: var(--moscow-w); }
 
-/* match selection glow color to M-S-C-W */
-.moscow.m.selected { border-color: var(--moscow-m); background: oklch(from var(--moscow-m) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-m) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-m) l c h / 0.14); }
-.moscow.s.selected { border-color: var(--moscow-s); background: oklch(from var(--moscow-s) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-s) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-s) l c h / 0.14); }
-.moscow.c.selected { border-color: var(--moscow-c); background: oklch(from var(--moscow-c) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-c) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-c) l c h / 0.14); }
-.moscow.w.selected { border-color: var(--moscow-w); background: oklch(from var(--moscow-w) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-w) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-w) l c h / 0.14); }
+.moscow.selected {
+  border-color: var(--sel-color, var(--primary));
+  background: oklch(from var(--sel-color, var(--primary)) l c h / 0.10);
+  box-shadow: 0 0 0 3px oklch(from var(--sel-color, var(--primary)) l c h / 0.20),
+              0 8px 24px oklch(from var(--sel-color, var(--primary)) l c h / 0.14);
+}
+.moscow.selected .moscow-letter {
+  filter: drop-shadow(0 0 14px var(--sel-color, var(--primary)));
+  color: var(--sel-color, var(--primary));
+}
 
 /* ---------- Ring: glow on the border ---------- */
 .ring.celebrate {
