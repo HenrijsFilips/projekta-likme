@@ -280,7 +280,8 @@ button { font: inherit; color: inherit; }
   color: var(--muted); padding: 8px 12px; border-radius: var(--radius);
   font-family: inherit; font-size: 12.5px; cursor: pointer;
   letter-spacing: 0.02em;
-  transition: all calc(0.15s * var(--anim-mult));
+  transition: all calc(0.18s * var(--anim-mult));
+  touch-action: manipulation;
 }
 .nav-btn:hover { background: oklch(from var(--text) l c h / 0.06); color: var(--text); }
 .nav-btn.active {
@@ -292,10 +293,19 @@ button { font: inherit; color: inherit; }
 /* ---------- APP / SCREENS ---------- */
 #app { position: relative; z-index: 1; }
 .screen { display: none; min-height: calc(100vh - 64px); }
-.screen.active { display: block; animation: fadeIn calc(0.3s * var(--anim-mult)) ease; }
+.screen.active { display: block; animation: fadeIn calc(0.38s * var(--anim-mult)) cubic-bezier(.2,.8,.2,1); }
+.screen.exiting {
+  display: block !important;
+  pointer-events: none !important;
+  animation: screenOut calc(0.22s * var(--anim-mult)) cubic-bezier(.4,0,1,1) forwards !important;
+}
+#screen-start.exiting { display: flex !important; }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes screenOut {
+  to { opacity: 0; transform: translateY(-12px) scale(0.988); filter: blur(3px); }
 }
 
 .screen-pad {
@@ -357,26 +367,30 @@ button { font: inherit; color: inherit; }
   border: 1px solid transparent; cursor: pointer;
   letter-spacing: 0.04em;
   display: inline-flex; align-items: center; gap: 8px;
-  transition: all calc(0.15s * var(--anim-mult));
+  transition: all calc(0.18s * var(--anim-mult)) cubic-bezier(.2,.8,.2,1);
+  touch-action: manipulation;
 }
 .btn-primary {
-  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  background: linear-gradient(160deg, var(--primary), var(--secondary));
   color: oklch(0.10 0.02 235);
-  box-shadow: 0 8px 22px oklch(from var(--primary) l c h / 0.22);
+  box-shadow: 0 8px 22px oklch(from var(--primary) l c h / 0.22),
+              0 2px 6px oklch(from var(--primary) l c h / 0.12);
 }
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px oklch(from var(--primary) l c h / 0.34);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 32px oklch(from var(--primary) l c h / 0.38),
+              0 4px 12px oklch(from var(--primary) l c h / 0.18);
 }
 .btn-ghost {
   background: var(--bg-panel);
   border-color: var(--border); color: var(--text);
 }
-.btn-ghost:hover { background: oklch(from var(--text) l c h / 0.06); border-color: var(--primary); }
+.btn-ghost:hover { background: oklch(from var(--text) l c h / 0.06); border-color: var(--primary); transform: translateY(-1px); }
 .link-btn {
   background: none; border: none; color: var(--muted);
   font-family: inherit; font-size: 13px; cursor: pointer;
   padding: 6px 10px; border-radius: var(--radius-sm);
+  touch-action: manipulation;
 }
 .link-btn:hover { color: var(--primary); }
 
@@ -396,6 +410,36 @@ button { font: inherit; color: inherit; }
   background:
     radial-gradient(ellipse at 50% 40%, oklch(from var(--primary) l c h / 0.16) 0%, transparent 60%);
   pointer-events: none;
+  overflow: hidden;
+}
+/* Animated ambient orbs */
+.start-bg::before {
+  content: "";
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(from var(--primary) l c h / 0.14) 0%, transparent 70%);
+  top: -120px; left: -120px;
+  filter: blur(40px);
+  animation: orbFloat1 16s ease-in-out infinite alternate;
+}
+.start-bg::after {
+  content: "";
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(from var(--secondary) l c h / 0.12) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  filter: blur(50px);
+  animation: orbFloat2 20s ease-in-out infinite alternate;
+}
+@keyframes orbFloat1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(80px, 60px) scale(1.2); }
+}
+@keyframes orbFloat2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-60px, -40px) scale(1.15); }
 }
 .start-shell {
   position: relative; z-index: 1;
@@ -642,20 +686,31 @@ button { font: inherit; color: inherit; }
   font-family: inherit; color: var(--text);
   position: relative;
   overflow: hidden;
-  transition: all calc(0.18s * var(--anim-mult));
+  transition: all calc(0.2s * var(--anim-mult)) cubic-bezier(.2,.8,.2,1);
+  touch-action: manipulation;
 }
 .moscow::after {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
   width: 3px; background: currentColor; opacity: 0;
   transition: opacity calc(0.18s * var(--anim-mult));
 }
-.moscow:hover { border-color: var(--primary); transform: translateY(-1px); }
+/* colour flood on hover */
+.moscow::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 110%, currentColor 0%, transparent 60%);
+  opacity: 0; transition: opacity calc(0.3s * var(--anim-mult));
+  pointer-events: none;
+}
+.moscow:hover { border-color: currentColor; transform: translateY(-2px) scale(1.01); }
+.moscow:hover::before { opacity: 0.08; }
 .moscow.selected {
   background: oklch(from var(--primary) l c h / 0.10);
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px oklch(from var(--primary) l c h / 0.20);
+  box-shadow: 0 0 0 3px oklch(from var(--primary) l c h / 0.20),
+              0 8px 24px oklch(from var(--primary) l c h / 0.18);
 }
 .moscow.selected::after { opacity: 1; }
+.moscow.selected::before { opacity: 0.12; }
 .moscow.m { color: var(--moscow-m); }
 .moscow.s { color: var(--moscow-s); }
 .moscow.c { color: var(--moscow-c); }
@@ -1294,7 +1349,8 @@ button { font: inherit; color: inherit; }
 .screen.active .start-meta-row:nth-child(4) { animation-delay: calc(300ms * var(--anim-mult)); }
 
 @keyframes riseIn {
-  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  from { opacity: 0; transform: translateY(22px) scale(0.96); filter: blur(6px); }
+  72%  { transform: translateY(-4px) scale(1.008); }
   to   { opacity: 1; transform: none; filter: blur(0); }
 }
 
@@ -1653,3 +1709,149 @@ body::after {
 /* ---------- Decision card cross-fade on round change ---------- */
 .decision-card { transition: opacity .35s ease, transform .35s ease; }
 .decision-card.swap-out { opacity: 0; transform: translateY(8px); }
+
+/* ============================================================
+   FLARE PASS — extra polish, varied particles, mobile touches
+   ============================================================ */
+
+/* ---------- Spark variants (star, diamond) ---------- */
+.spark-star {
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  border-radius: 0 !important;
+}
+.spark-diamond {
+  width: 8px !important; height: 8px !important;
+  transform-origin: center;
+  border-radius: 2px !important;
+  /* initial transform handled in keyframes */
+}
+@keyframes sparkFlyDiamond {
+  0%   { opacity: 1; transform: translate(-50%,-50%) translate(0,0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--sx,0),var(--sy,0)) rotate(120deg) scale(0.3); }
+}
+.spark-diamond { animation: sparkFlyDiamond calc(1.2s * var(--anim-mult)) cubic-bezier(.2,.7,.4,1) forwards !important; }
+
+/* ---------- Confetti variety ---------- */
+.confetti-circle {
+  border-radius: 50% !important;
+  width: 10px !important; height: 10px !important;
+}
+.confetti-star {
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  width: 12px !important; height: 12px !important;
+}
+
+/* ---------- Floating start-screen particles (added via JS) ---------- */
+.start-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--primary);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+@keyframes particleDrift {
+  0%   { transform: translateY(0) scale(1); opacity: var(--p-op, 0.5); }
+  50%  { transform: translateY(-28px) scale(0.75) translateX(8px); opacity: calc(var(--p-op, 0.5) * 0.4); }
+  100% { transform: translateY(0) scale(1); opacity: var(--p-op, 0.5); }
+}
+
+/* ---------- Number pop on HUD value change (stronger) ---------- */
+.hud-value.pop {
+  animation: hudPop calc(0.45s * var(--anim-mult)) cubic-bezier(.2,.9,.3,1.5);
+}
+@keyframes hudPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); color: oklch(0.97 0.005 235); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Mobile: fast tap response ---------- */
+.btn, .moscow, .nav-btn, .mob-nav-btn, .link-btn,
+.tweaks-seg button, .chip, .diff, [data-nav], [data-toggle] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* touch active states — provide clear feedback on tap */
+@media (hover: none) {
+  .btn-primary:active {
+    transform: scale(0.96) !important;
+    box-shadow: 0 4px 12px oklch(from var(--primary) l c h / 0.2) !important;
+    transition: transform 80ms ease, box-shadow 80ms ease;
+  }
+  .btn-ghost:active {
+    transform: scale(0.96) !important;
+    transition: transform 80ms ease;
+  }
+  .moscow:active {
+    transform: scale(0.97) !important;
+    transition: transform 80ms ease;
+  }
+  .mob-nav-btn:active {
+    background: oklch(from var(--primary) l c h / 0.14) !important;
+    transition: background 80ms ease;
+  }
+  /* disable hover-only effects that feel broken on touch */
+  .card:hover::before,
+  .stat-tile:hover::before,
+  .result-tile:hover::before,
+  .finish-tile:hover::before { opacity: 0 !important; }
+}
+
+/* ---------- Primary button glow pulse (idle) ---------- */
+@keyframes btnGlowPulse {
+  0%, 100% { box-shadow: 0 8px 22px oklch(from var(--primary) l c h / 0.22), 0 2px 6px oklch(from var(--primary) l c h / 0.12); }
+  50%       { box-shadow: 0 10px 30px oklch(from var(--primary) l c h / 0.38), 0 4px 12px oklch(from var(--primary) l c h / 0.2); }
+}
+[data-anim="full"] #btn-restart-flow,
+[data-anim="full"] #screen-overview .btn-primary {
+  animation: btnGlowPulse calc(3s * var(--anim-mult)) ease-in-out infinite;
+}
+[data-anim="full"] #btn-restart-flow:hover,
+[data-anim="full"] #screen-overview .btn-primary:hover { animation: none; }
+
+/* ---------- MoSCoW selected: letter glows in theme color ---------- */
+.moscow.m.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-m)); color: var(--moscow-m); }
+.moscow.s.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-s)); color: var(--moscow-s); }
+.moscow.c.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-c)); color: var(--moscow-c); }
+.moscow.w.selected .moscow-letter { filter: drop-shadow(0 0 14px var(--moscow-w)); color: var(--moscow-w); }
+
+/* match selection glow color to M-S-C-W */
+.moscow.m.selected { border-color: var(--moscow-m); background: oklch(from var(--moscow-m) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-m) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-m) l c h / 0.14); }
+.moscow.s.selected { border-color: var(--moscow-s); background: oklch(from var(--moscow-s) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-s) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-s) l c h / 0.14); }
+.moscow.c.selected { border-color: var(--moscow-c); background: oklch(from var(--moscow-c) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-c) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-c) l c h / 0.14); }
+.moscow.w.selected { border-color: var(--moscow-w); background: oklch(from var(--moscow-w) l c h / 0.10); box-shadow: 0 0 0 3px oklch(from var(--moscow-w) l c h / 0.20), 0 8px 24px oklch(from var(--moscow-w) l c h / 0.14); }
+
+/* ---------- Ring: glow on the border ---------- */
+.ring.celebrate {
+  filter: drop-shadow(0 0 24px oklch(from var(--primary) l c h / 0.5));
+}
+
+/* ---------- HUD chip: stronger entrance on topbar show ---------- */
+.topbar:not(.hidden) .hud-chip {
+  animation: chipIn calc(0.5s * var(--anim-mult)) cubic-bezier(.2,.8,.2,1) backwards;
+}
+.topbar:not(.hidden) .hud-chip:nth-child(1) { animation-delay: calc(20ms  * var(--anim-mult)); }
+.topbar:not(.hidden) .hud-chip:nth-child(2) { animation-delay: calc(70ms  * var(--anim-mult)); }
+.topbar:not(.hidden) .hud-chip:nth-child(3) { animation-delay: calc(120ms * var(--anim-mult)); }
+.topbar:not(.hidden) .hud-chip:nth-child(4) { animation-delay: calc(170ms * var(--anim-mult)); }
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Mobile-specific animation tweaks ---------- */
+@media (max-width: 600px) {
+  /* Larger tap targets for better mobile UX */
+  .btn { min-height: 48px; }
+  .moscow { min-height: 80px; }
+}
+
+/* ---------- Reduce motion on low-end devices / user preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .screen.active, .screen.exiting { animation-duration: 0.01s !important; }
+  .start-bg::before, .start-bg::after { animation: none !important; }
+  .start-particle { animation: none !important; }
+  .logo-circle::before { animation: none !important; }
+  body::after { animation: none !important; }
+}
